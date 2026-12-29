@@ -1,0 +1,57 @@
+*{box-sizing:border-box}body{font-family:"PingFang HK","PingFang TC","Microsoft JhengHei","Noto Sans TC",system-ui,sans-serif;margin:0;background:#f7f5ef;color:#10243e;font-variant-numeric:tabular-nums}
+main{max-width:1024px;margin:auto;padding:16px 16px 40px}.dim,.intro{color:#5b6a7d;font-size:14px}.intro{max-width:672px;line-height:1.6}
+.card{background:#fffdf8;border:1px solid #ddd8ca;border-radius:12px;padding:16px;margin:12px 0}
+.layout{display:grid;grid-template-columns:340px 1fr;gap:24px;align-items:start;margin-top:16px}
+@media(max-width:767px){.layout{grid-template-columns:1fr}}
+.filters{display:flex;flex-direction:column;gap:16px}.flabel{font-size:14px;font-weight:500;color:#5b6a7d;margin-bottom:6px}
+.seg{display:flex;background:#fffdf8;border:1px solid #ddd8ca;border-radius:12px;padding:4px;gap:4px}
+.seg button{flex:1;border:0;background:transparent;color:#10243e;padding:8px 4px;border-radius:8px;font:inherit;font-weight:500;cursor:pointer}
+.seg button.active{background:#10243e;color:#f7f5ef}
+#amt{width:100%;background:#fffdf8;border:1px solid #ddd8ca;border-radius:12px;padding:12px;font:inherit;font-size:20px;font-weight:600;color:#10243e}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}.chip,.pillbtn{background:#fffdf8;border:1px solid #ddd8ca;border-radius:999px;padding:6px 12px;font:inherit;font-size:14px;cursor:pointer;color:#10243e}
+.chip.active{background:#10243e;color:#f7f5ef}
+.hero{background:#10243e;color:#f7f5ef;border-radius:12px;padding:20px}.hero .small{font-size:14px;opacity:.8}.hero .rate{font-size:48px;font-weight:700}.hero .bank{font-size:24px;font-weight:600;margin-left:12px}
+.detail{background:#fffdf8;border:1px solid #ddd8ca;border-radius:12px;padding:16px;margin-top:12px;font-size:14px;color:#5b6a7d;line-height:1.7;overflow-wrap:anywhere}
+.detail a,#sources a{color:#10243e}
+h2{font-size:18px;margin:24px 0 4px}.sub{color:#5b6a7d;font-size:14px;margin:0 0 10px}
+.rankcard{background:#fffdf8;border:1px solid #ddd8ca;border-radius:12px;overflow:hidden}
+.rankrow{width:100%;display:flex;align-items:center;gap:12px;background:transparent;border:0;border-bottom:1px solid #ddd8ca;padding:12px 16px;font:inherit;color:#10243e;text-align:left;cursor:pointer}
+.rankrow:last-child{border-bottom:0}.rankno{color:#5b6a7d;width:24px}.rankmid{flex:1}.rankbank{font-weight:500}.ranksub{color:#5b6a7d;font-size:14px}.rankrate{font-size:20px;font-weight:700}
+.badge{background:#0e7c5b;color:#fff;border-radius:999px;padding:2px 8px;font-size:12px;font-weight:600;margin-left:8px}
+.expand{padding:0 16px 16px 52px;font-size:14px;color:#5b6a7d;line-height:1.7;overflow-wrap:anywhere}
+details.unv{background:#fffdf8;border:1px dashed #ddd8ca;border-radius:12px;padding:16px;margin-top:24px}
+details.unv summary{font-weight:500;color:#5b6a7d;cursor:pointer}.unvrow{display:flex;justify-content:space-between;color:#5b6a7d;padding:10px 0;border-bottom:1px solid #ddd8ca}
+.warnbox{background:#fdf6e0;color:#9a6a00;border-radius:12px;padding:12px 16px;margin:12px 0;font-size:14px}
+.covrow{display:flex;justify-content:space-between;font-size:14px;padding:4px 0}.covrow span:first-child{color:#5b6a7d}.covrow span:last-child{font-weight:500}
+footer{border-top:1px solid #ddd8ca;margin-top:24px;padding-top:16px;color:#5b6a7d;font-size:14px;line-height:1.7}footer .red{color:#c0392b;font-weight:500}
+
+@media(prefers-color-scheme:dark){body{background:#0b1626;color:#eef2f7}.card,.detail,.rankcard,details.unv,.seg,#amt,.chip,.pillbtn{background:#12233c;border-color:#2a3d59;color:#eef2f7}.dim,.intro,.flabel,.sub,.ranksub,.detail,.expand{color:#a8b6c8}.seg button{color:#eef2f7}.seg button.active,.chip.active{background:#e8e2d2;color:#10243e}.badge{background:#3ecf9b;color:#10243e}.detail a,#sources a{color:#e8e2d2}}
+
+/* 2026-12-28 fix: bank name/rate invisible in dark mode + horizontal overflow.
+   .rankrow had explicit color:#10243e which dark-mode block never overrode,
+   so bank+rate rendered dark-navy on dark-blue; only .ranksub (overridden) showed.
+   Grid 1fr column also lacked minmax(0,...), letting long conditions push page wide. */
+html,body{overflow-x:hidden;max-width:100%}
+main,#results,.filters,.hero,.detail,.rankcard,.card,details.unv{min-width:0;max-width:100%}
+.layout{grid-template-columns:minmax(0,340px) minmax(0,1fr)}
+@media(max-width:767px){.layout{grid-template-columns:minmax(0,1fr)}}
+.rankrow{max-width:100%}
+.rankno{flex:0 0 24px}
+.rankmid{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px;overflow-wrap:anywhere}
+.rankbank{display:block;font-size:17px;font-weight:700;color:inherit;overflow-wrap:anywhere}
+.ranksub{display:block;overflow-wrap:anywhere}
+.rankrate{flex:0 0 auto;color:inherit;white-space:nowrap}
+.hero .rate,.hero .bank{overflow-wrap:anywhere}
+.detail,.expand,.unvrow,.covrow,footer{overflow-wrap:anywhere;word-break:break-word}
+.unvrow{gap:12px}.unvrow>span{min-width:0}.unvrow>strong{flex:0 0 auto;white-space:nowrap}
+details.cond{margin-top:6px}
+details.cond summary{cursor:pointer;color:inherit;font-weight:600}
+.condtext{display:block;margin-top:4px;overflow-wrap:anywhere;word-break:break-word;white-space:normal}
+@media(max-width:480px){.rankrow{gap:8px;padding:12px}.rankrate{font-size:18px}.expand{padding-left:16px}.hero .rate{font-size:40px}.hero .bank{display:block;margin-left:0;font-size:20px}}
+@media(prefers-color-scheme:dark){
+  .rankrow,.rankbank,.rankrate,.rankno{color:#eef2f7}
+  .rankno{color:#a8b6c8}
+  h2,.covrow span:last-child{color:#eef2f7}
+  .unvrow,details.unv summary,.covrow span:first-child,footer{color:#a8b6c8}
+  .warnbox{background:#3a2f10;color:#f2d38a}
+}

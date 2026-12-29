@@ -1,0 +1,13 @@
+# Netlify private site: static, no build step. Access control = LT's Netlify private setting.
+[build]
+  publish = "."
+  command = "echo static site, data.json updated by update.py"
+
+[[headers]]
+  for = "/data.json"
+  [headers.values]
+    Cache-Control = "no-cache"
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Robots-Tag = "noindex, nofollow"

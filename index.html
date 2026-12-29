@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-HK"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>定期存款查詢（試用 prototype）</title><link rel="stylesheet" href="styles.css"></head>
+<body><main>
+<section id="app">
+<p id="meta" class="dim"></p>
+<p class="intro">揀貨幣、新／舊資金、年期同銀碼，即刻睇已核實收集數據入面邊間銀行定期存款利率最高。數據每日由公開來源收集整理，唔係即時報價；未標明新／舊資金嘅價只作參考，唔入排名。</p>
+<p id="status" class="dim"></p><div id="warn"></div>
+<div class="layout">
+<div class="filters">
+<div><div class="flabel">貨幣</div><div class="seg" id="curSeg"><button data-v="HKD" class="active">港元 HKD</button><button data-v="USD">美元 USD</button></div></div>
+<div><div class="flabel">資金類型</div><div class="seg" id="fundsSeg"><button data-v="existing" class="active">現有資金</button><button data-v="new">新資金</button></div></div>
+<div><div class="flabel">年期</div><div class="seg" id="tenorSeg"><button data-v="3" class="active">3 個月</button><button data-v="6">6 個月</button><button data-v="12">12 個月</button></div></div>
+<div><div class="flabel" id="amtLabel">銀碼（港元）</div><input id="amt" inputmode="numeric" value="100,000" placeholder="例如 100,000">
+<div id="chips" class="chips"></div></div>
+</div>
+<div id="results"></div>
+</div>
+<div id="coverage"></div><div id="sources"></div>
+<footer id="disclaimer"></footer>
+</section></main><script src="app.js"></script></body></html>
