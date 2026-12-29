@@ -14,6 +14,16 @@ m = {}
 for r in sorted(manual, key=lambda x: x["observed_at"]):
     m[(r["bank"],r["currency"],r["tenor_months"],r["funds_type"],r["min_amount"],r["rate_pct"],r["channel"])] = r
 manual = list(m.values())
+# Manual rows explicitly marked "supersedes aggregator" (official app
+# verification, e.g. CNCBI 3.40% vs etnet 3.41% 2026-12-29) supersede
+# collector rows for same bank/currency/tenor/funds/min even when the
+# rate differs. Without this both rank and the wrong rate wins. Narrow
+# marker avoids dropping legit channel variants from other manual rows.
+manual_official_keys = {(r["bank"],r["currency"],r["tenor_months"],r["funds_type"],r["min_amount"])
+                        for r in manual if "supersedes aggregator" in (r.get("conditions") or "")}
+coll = [r for r in coll
+        if (r["bank"],r["currency"],r["tenor_months"],r["funds_type"],r["min_amount"])
+        not in manual_official_keys]
 # dedupe exact offer across collector+manual, prefer official
 seen = {}
 for r in coll + manual:

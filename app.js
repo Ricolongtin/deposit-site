@@ -3,14 +3,14 @@ const CONF={high:4,medium:3,"medium-low":2,low:1};
 const confLabel=c=>({high:"可信度高",medium:"可信度中","medium-low":"可信度中低",low:"可信度低"}[c]||c);
 // Space rank(): expiry exclusion, eligibility min/maxExclusive, dedupe bank+rate+min by
 // confidence, then ONE row per bank (highest eligible tier; tie lowest min, then confidence).
-// This is why CNCBI HKD existing 3M shows 3.43% (min 100k tier) OR 3.40% (min 10k tier), never both.
+// CNCBI HKD existing 3M 100k: official app 3.40% supersedes etnet 3.41% (2026-12-29).
 function collapse(rows){
   const dedup=new Map();
   for(const r of rows){const k=`${r.bank}|${r.rate}|${r.min}`;const old=dedup.get(k);
     if(!old||(CONF[r.confidence]||0)>(CONF[old.confidence]||0))dedup.set(k,r);}
   const byBank=new Map();
   for(const r of dedup.values()){const old=byBank.get(r.bank);
-    if(!old||r.rate>old.rate||(r.rate===old.rate&&(r.min<old.min||(r.min===old.min&&(CONF[r.confidence]||0)>(CONF[old.confidence]||0)))))byBank.set(r.bank,r);}
+    if(!old||r.rate>old.rate||(r.rate===old.rate&&((CONF[r.confidence]||0)>(CONF[old.confidence]||0)||((CONF[r.confidence]||0)===(CONF[old.confidence]||0)&&r.min<old.min))))byBank.set(r.bank,r);}
   return [...byBank.values()].sort((a,b)=>b.rate-a.rate||(CONF[b.confidence]||0)-(CONF[a.confidence]||0)||a.min-b.min||a.bank.localeCompare(b.bank,"zh-HK"));
 }
 function rank(rows,{currency,tenor,funds,amount,today}){
@@ -48,7 +48,7 @@ if(typeof document!=="undefined"){
     const otherNote=others.length?`<br>同行其他適用級別／來源 ${others.length} 行已收起唔重複顯示（${others.map(x=>`${x.rate.toFixed(2)}% 起存 ${prefix()}${fmt(x.min)}`).join("、")}）；上面係呢個銀碼最高適用價。`:"";
     return `起存額：${prefix()}${fmt(r.min)}${r.maxExclusive?`（低於 ${prefix()}${fmt(r.maxExclusive)}）`:""} · 渠道：${r.channel||"未標明"} · ${confLabel(r.confidence)}`
       +(r.expiry?`<br>推廣至：${r.expiry}（到期日當日仍有效）`:"")
-      +`<br>來源：${sourceName(r)} · 數據日期：${r.observedAt} <a href="${r.sourceUrl}" target="_blank" rel="noopener">睇來源</a>${(r.sourceName||"").includes("manual")?"（手動核實補充）":""}`
+      +`<br>來源：${sourceName(r)} · 數據日期：${r.observedAt}${r.sourceUrl?` <a href="${r.sourceUrl}" target="_blank" rel="noopener">睇來源</a>`:""}${(r.sourceName||"").includes("manual")?"（手動核實補充）":""}`
       +(r.conditions?`<details class="cond"><summary>條件原文</summary><span class="condtext">${esc(r.conditions)}</span></details>`:"")+otherNote;
   }
   load();
