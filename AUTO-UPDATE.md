@@ -25,7 +25,10 @@ update 後頁面行數會由 354 變做重建計法，屬預期，唔係跌數�
 
 ### A. GitHub push → Netlify 自動 deploy（建議）
 LT 做一次，約 5 分鐘，之後全自動、唔使任何 token 俾布甸：
-1. GitHub 開一個 **private** repo（例如 `deposit-site`）
+1. GitHub 開一個 **public** repo（例如 `deposit-site`）。注意：Netlify
+   免費版 private repo 只俾 verified account member push 嘅 commit build，
+   布甸 push 會被 blocked（2026-12-29 實測）；repo public、網站照喺
+   Netlify set private，code 同公開利率數據無秘密
 2. Netlify 現有 private 站：Site settings > Build & deploy >
    Continuous deployment > Link repository，揀嗰個 repo，
    branch `main`，publish directory `.`（netlify.toml 已寫好）
