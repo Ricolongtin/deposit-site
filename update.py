@@ -84,7 +84,9 @@ def deploy_git():
     env = dict(os.environ)
     proxy = HERE / "ssh-proxy.py"  # VM egress proxy: SSH only via CONNECT to ssh.github.com:443
     if proxy.exists():
-        env["GIT_SSH_COMMAND"] = ("ssh -p 443 -o StrictHostKeyChecking=accept-new "
+        key = Path.home() / ".ssh" / "id_ed25519"  # ssh otherwise looks in passwd home (/root)
+        env["GIT_SSH_COMMAND"] = (f"ssh -i {key} -o IdentitiesOnly=yes -p 443 "
+            "-o StrictHostKeyChecking=accept-new "
             f"-o ConnectTimeout=20 -o ProxyCommand='python3 {proxy} %h %p'")
     r = subprocess.run(["git", "-C", str(HERE), "push", "origin", "main"], env=env)
     log(f"DEPLOY git: push exit {r.returncode} (Netlify auto-deploys on push)")
